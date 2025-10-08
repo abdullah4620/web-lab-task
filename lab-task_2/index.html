@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FizzBuzz Range</title>
+
+  </head>
+  <body>
+    <h2>FizzBuzz Generator</h2>
+    <input type="text" placeholder="Start" id="start" />
+    <br />
+    <input type="text" placeholder="End" id="end" />
+    <br />
+    <button onclick="getRes()">Submit</button>
+
+    <h3 id="output"></h3>
+
+    <script>
+      function getRes() {
+        let start = parseInt(document.getElementById("start").value);
+        let end = parseInt(document.getElementById("end").value);
+        let output = document.getElementById("output");
+
+        output.innerHTML = "";
+
+        if (isNaN(start) || isNaN(end)) {
+          output.innerHTML = "Enter valid numbers.";
+          return;
+        }
+
+        if (start > end) {
+          output.innerHTML = "Start must be less than or equal to End.";
+          return;
+        }
+
+        for (let i = start; i <= end; i++) {
+          if (i % 3 === 0 && i % 5 === 0) {
+            output.innerHTML += `${i} FIZZBUZZ<br>`;
+          } else if (i % 3 === 0) {
+            output.innerHTML += `${i} FIZZ<br>`;
+          } else if (i % 5 === 0) {
+            output.innerHTML += `${i} BUZZ<br>`;
+          } else {
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

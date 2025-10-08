@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do app</title>
+    <link rel ="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1976d2">
+</head>
+<body>
+    <h1>To do app</h1>
+    <input type="text" id="taskInput" placeholder="Enter a new task">
+    <button id="addTaskButton">Add Task</button>
+    <ul id="taskList"></ul>
+
+    <script>
+        const taskInput = document.getElementById('taskInput');
+        const taskList = document.getElementById('taskList');
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+        function showtask(){
+            taskList.innerHTML = '';
+            tasks.forEach((task, index) => {
+                const li = document.createElement('li');
+                
+                // Create task text span
+                const taskText = document.createElement('span');
+                taskText.textContent = task;
+                li.appendChild(taskText);
+                
+                // Create delete button
+                const deleteButton = document.createElement('button');
+                deleteButton.textContent = 'Delete';
+                deleteButton.style.marginLeft = '10px';
+                deleteButton.onclick = function() {
+                    deleteTask(index);
+                };
+                li.appendChild(deleteButton);
+                
+                // Add the list item to the task list
+                taskList.appendChild(li);
+            });
+        }
+        function addTask(){
+            const task = taskInput.value.trim();
+            if(task){
+                tasks.push(task);
+                localStorage.setItem('tasks', JSON.stringify(tasks));
+                showtask();
+                taskInput.value='';
+            }
+
+        }
+        function deleteTask(index){
+            tasks.splice(index, 1);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            showtask();
+        }
+        // Add event listeners
+        document.getElementById('addTaskButton').addEventListener('click', addTask);
+        taskInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+        
+        // Initialize the task list
+        showtask();
+
+        if ('serviceWorker' in navigator){
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+
+    
+</body>
+</html>

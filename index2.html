@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <table>
+            <th>
+                <td>Regestration Number</td>
+                <td>Name</td>
+            </th>
+        </table>
+    </div>
+    
+</body>
+<script>
+    // let user={
+    //     name : "Ahsan habib nayef",
+    //     reg : "5652310005101027",
+    //     sec : "A",
+    // }
+   async function fetchUser() {
+    try{
+        let response = await fetch("https://jsonplaceholder.typicode.com/users/1");
+        if (!response.ok) {
+            throw new Error("Network response was not ok " + response.statusText);
+        }
+        let user = await response.json();
+        user.array.forEach(element => {
+            document.getElementById("userTable").innerHTML +='<tr><td>' + element.reg + '</td><td>' + element.name + '</td></tr>';
+        })
+    } catch (error) {
+        console.error("There has been a problem with your fetch operation:", error);
+    }
+    
+   }
+</script>
+</html>
